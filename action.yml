@@ -1,0 +1,37 @@
+name: "TokenWise LLM Cost Scan"
+description: "Zero-dependency LLM & AI Agent FinOps scanner for PRs and CI/CD."
+branding:
+  icon: "dollar-sign"
+  color: "green"
+inputs:
+  path:
+    description: "Directory or file to scan"
+    required: false
+    default: "."
+  fail-on-high:
+    description: "Fail the workflow if HIGH severity cost risks are found"
+    required: false
+    default: "false"
+  markdown:
+    description: "Output Markdown summary"
+    required: false
+    default: "true"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - name: Run TokenWise Scan
+      shell: bash
+      run: |
+        pip install --no-cache-dir "${{ github.action_path }}"
+        ARGS=("scan" "${{ inputs.path }}")
+        if [ "${{ inputs.markdown }}" = "true" ]; then
+          ARGS+=("--markdown")
+        fi
+        if [ "${{ inputs.fail-on-high }}" = "true" ]; then
+          ARGS+=("--fail-on-high")
+        fi
+        tokenwise "${ARGS[@]}"
