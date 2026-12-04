@@ -1,0 +1,6 @@
+{"model": "gpt-4o", "input_tokens": 3200, "output_tokens": 450, "task": "classify_ticket"}
+{"model": "gpt-4o", "input_tokens": 4100, "output_tokens": 620, "task": "extract_entities"}
+{"model": "gpt-4", "input_tokens": 5500, "output_tokens": 900, "task": "legacy_summary"}
+{"model": "claude-3-5-sonnet-20241022", "input_tokens": 8000, "output_tokens": 1200, "task": "code_review"}
+{"model": "gpt-4o-mini", "input_tokens": 1800, "output_tokens": 250, "task": "tag_email"}
+{"model": "gemini-2.0-flash", "input_tokens": 6400, "output_tokens": 300, "task": "rerank_docs"}

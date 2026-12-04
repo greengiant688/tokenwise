@@ -1,0 +1,7 @@
+- id: tokenwise-scan
+  name: TokenWise LLM Cost Scan
+  description: Scan codebase for expensive LLM model defaults, missing max_tokens caps, and bloated prompts.
+  entry: tokenwise scan --fail-on-high
+  language: python
+  pass_filenames: false
+  always_run: true
